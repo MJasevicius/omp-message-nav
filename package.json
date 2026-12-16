@@ -1,0 +1,15 @@
+{
+	"name": "omp-message-nav",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "OMP extension: a full-screen message reader that jumps between messages and keeps reasoning folded until you open it.",
+	"license": "MIT",
+	"keywords": ["omp", "oh-my-pi", "extension", "transcript", "navigation"],
+	"omp": {
+		"extensions": ["./src/index.tsx"]
+	},
+	"scripts": {
+		"test": "bun test test"
+	}
+}
