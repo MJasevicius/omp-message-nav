@@ -7,6 +7,7 @@ import {
 	clampTop,
 	findMatches,
 	KEY_ACTIONS,
+	MATCH_STEPS,
 	type Move,
 	moveTop,
 	nextMatch,
@@ -179,18 +180,36 @@ describe("typedChar", () => {
 describe("KEY_ACTIONS", () => {
 	const cases: Array<{ key: string; want: Action | undefined }> = [
 		{ key: "]", want: "next" },
-		{ key: "super+up", want: "prev" },
-		{ key: "shift+down", want: "next" },
+		{ key: "p", want: "prev" },
 		{ key: "{", want: "prevPrompt" },
 		{ key: "tab", want: "toggleReasoning" },
 		{ key: "a", want: "toggleAnswersOnly" },
 		{ key: "escape", want: "close" },
+		{ key: "ctrl+n", want: "close" },
+		{ key: "shift+down", want: undefined },
 		{ key: "x", want: undefined },
 	];
 
 	for (const c of cases) {
 		test(c.key, () => {
 			expect(KEY_ACTIONS.get(c.key)).toBe(c.want);
+		});
+	}
+});
+
+describe("MATCH_STEPS", () => {
+	const cases: Array<{ key: string; want: 1 | -1 | undefined }> = [
+		{ key: "enter", want: 1 },
+		{ key: "n", want: 1 },
+		{ key: "N", want: -1 },
+		{ key: "shift+n", want: -1 },
+		{ key: "shift+enter", want: undefined },
+		{ key: "p", want: undefined },
+	];
+
+	for (const c of cases) {
+		test(c.key, () => {
+			expect(MATCH_STEPS.get(c.key)).toBe(c.want);
 		});
 	}
 });

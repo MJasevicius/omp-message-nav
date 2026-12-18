@@ -36,21 +36,20 @@ Start a new omp session afterwards.
 
 | How | Notes |
 |---|---|
-| `Alt+J` | See the tip below for Terminal.app |
-| `/msgs` | Works everywhere |
-| `[ Messages ⌥J ]` button below the composer | Clickable when the terminal reports mouse clicks (`tui.mouse`, or fullscreen screen mode) |
+| `Ctrl+N` | Press it again, or `q` / `Esc`, to close |
+| `/msgs` | |
+| `[ Messages ^N ]` button below the composer | Clickable when the terminal reports mouse clicks (`tui.mouse`, or fullscreen screen mode) |
 
 The reader opens at the latest message.
 
-> [!TIP]
-> In Terminal.app, turn on Settings → Profiles → Keyboard → "Use Option as Meta key" first. Otherwise Option+J types `∆`.
-
 ## Keys in the reader
+
+Every key is a plain key or a `Ctrl` letter, so they don't depend on how a terminal encodes modifiers. All of them are tested in Terminal.app with its default settings.
 
 | Keys | Action |
 |---|---|
-| `]` `n` `Shift+↓` `Alt+↓` `Ctrl+↓` `⌘↓` | Next message |
-| `[` `p` `Shift+↑` `Alt+↑` `Ctrl+↑` `⌘↑` | Previous message, or the start of the current one |
+| `]` `n` | Next message |
+| `[` `p` | Previous message, or the start of the current one |
 | `}` / `{` | Next / previous prompt of yours |
 | `↓` `↑` `j` `k`, mouse wheel | Scroll |
 | `Space` `PageDown` / `b` `PageUp` | Page down / up |
@@ -58,10 +57,10 @@ The reader opens at the latest message.
 | Click `▸ reasoning` / `▸ <tool>` | Open or fold that message's reasoning, or that tool call's output (first 40 lines) |
 | `Tab` `r` | Open or fold the reasoning of every message |
 | `a` | Hide steps that are only tool calls, leaving prompts and replies with text |
-| `/` | Search. Type, then `Enter`; afterwards `Enter` / `Shift+Enter` go to the next / previous match and `Esc` clears the search |
-| `q` `Esc` `Alt+J` | Close |
+| `/` | Search. Type, then `Enter`. While the search is active, `n` / `Enter` go to the next match, `N` to the previous one, and `Esc` clears the search |
+| `q` `Esc` `Ctrl+N` | Close |
 
-Terminal.app keeps `⌘↑` / `⌘↓` for its own marks, so those two only reach omp in terminals that forward ⌘ (for example Ghostty or kitty with the kitty keyboard protocol).
+On a Mac laptop keyboard, `PageUp`, `PageDown`, `Home` and `End` are `Fn+↑`, `Fn+↓`, `Fn+←` and `Fn+→`.
 
 ## How it behaves
 

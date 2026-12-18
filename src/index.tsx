@@ -4,10 +4,10 @@ import { signal } from "@oh-my-pi/pi-tui";
 import { truncate, wrap } from "@oh-my-pi/pi-tui/text/width";
 import { type Doc, GUTTER, layout, type Style, type Toggle } from "./layout";
 import { extractStops, type Stop } from "./stops";
-import { anchorAt, clampTop, findMatches, KEY_ACTIONS, moveTop, nextMatch, relocate, rowForStop, typedChar } from "./view";
+import { anchorAt, clampTop, findMatches, KEY_ACTIONS, MATCH_STEPS, moveTop, nextMatch, relocate, rowForStop, typedChar } from "./view";
 
 const COMMAND = "msgs";
-const SHORTCUT = "alt+j";
+const SHORTCUT = "ctrl+n";
 const WIDGET = "message-nav";
 const WHEEL_ROWS = 3;
 const SEARCH_CONTEXT = 2;
@@ -130,7 +130,7 @@ function viewer({ load, prefs, markdown, ui, theme, close, setRefresh }: ViewerO
 		if (search) {
 			const current = search.row === undefined ? -1 : matches.indexOf(search.row);
 			const count = matches.length === 0 ? "no matches" : `${current < 0 ? "–" : current + 1}/${matches.length}`;
-			hints = `"${search.query}" ${count} · enter next · shift+enter prev · esc clear`;
+			hints = `"${search.query}" ${count} · n next · N prev · esc clear`;
 		}
 		return `${theme.fg("accent", theme.bold(` ${position} `))} ${theme.fg("muted", `${state.join(" · ")}   ${hints}`)}`;
 	};
@@ -176,10 +176,11 @@ function viewer({ load, prefs, markdown, ui, theme, close, setRefresh }: ViewerO
 	const onKey = (key: KeyEvent): boolean => {
 		if (key.kind === "release") return false;
 		if (search?.typing) return typeSearch(key);
+		const matchStep = search ? MATCH_STEPS.get(key.id) : undefined;
 		if (key.id === "/") {
 			search = { query: search?.query ?? "", typing: true };
 			matches = [];
-		} else if (search && (key.id === "enter" || key.id === "shift+enter")) jumpMatch(key.id === "enter" ? 1 : -1);
+		} else if (matchStep) jumpMatch(matchStep);
 		else if (search && key.id === "escape") {
 			search = undefined;
 			matches = [];
@@ -258,7 +259,7 @@ export default async function messageNav(pi: ExtensionAPI): Promise<void> {
 	const mountButton = (ctx: ExtensionContext) => {
 		ctx.ui.setWidget(
 			WIDGET,
-			() => <button text="Messages" keys={["alt", "j"]} title={`Browse messages (/${COMMAND})`} actions={{ click: "open" }} onAction={() => void show(ctx)} />,
+			() => <button text="Messages" keys={["ctrl", "n"]} title={`Browse messages (/${COMMAND})`} actions={{ click: "open" }} onAction={() => void show(ctx)} />,
 			{ placement: "belowEditor" },
 		);
 	};

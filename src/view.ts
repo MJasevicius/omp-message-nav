@@ -5,10 +5,10 @@ export type Move = "next" | "prev" | "nextPrompt" | "prevPrompt" | "lineDown" | 
 export type Action = Move | "toggleReasoning" | "toggleAnswersOnly" | "close";
 
 const BINDINGS: Array<[Action, string[]]> = [
-	["next", ["]", "n", "shift+down", "alt+down", "ctrl+down", "super+down"]],
-	["prev", ["[", "p", "shift+up", "alt+up", "ctrl+up", "super+up"]],
-	["nextPrompt", ["}", "shift+]", "alt+pageDown"]],
-	["prevPrompt", ["{", "shift+[", "alt+pageUp"]],
+	["next", ["]", "n"]],
+	["prev", ["[", "p"]],
+	["nextPrompt", ["}", "shift+]"]],
+	["prevPrompt", ["{", "shift+["]],
 	["lineDown", ["down", "j"]],
 	["lineUp", ["up", "k"]],
 	["pageDown", ["pageDown", "space"]],
@@ -17,10 +17,17 @@ const BINDINGS: Array<[Action, string[]]> = [
 	["bottom", ["end", "G", "shift+g"]],
 	["toggleReasoning", ["tab", "r"]],
 	["toggleAnswersOnly", ["a"]],
-	["close", ["escape", "q", "alt+j"]],
+	["close", ["escape", "q", "ctrl+n"]],
 ];
 
 export const KEY_ACTIONS: ReadonlyMap<string, Action> = new Map(BINDINGS.flatMap(([action, keys]) => keys.map(key => [key, action] as const)));
+
+export const MATCH_STEPS: ReadonlyMap<string, 1 | -1> = new Map([
+	["enter", 1],
+	["n", 1],
+	["N", -1],
+	["shift+n", -1],
+]);
 
 export function clampTop(doc: Doc, top: number, height: number, keep = 0): number {
 	const max = Math.max(0, doc.anchors.at(-1)?.row ?? 0, doc.rows.length - height, Math.min(keep, doc.rows.length - 1));
